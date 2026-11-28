@@ -1,35 +1,19 @@
 # Top-Down Adventure
 
-Guide a Blue Hen through the maze, collect five coins, and dodge seven Villanova Wildcats. Each Wildcat patrols a fixed stretch of hallway. One collision ends the game, even if you only have one coin left.
+A Blue Hen, five coins and seven Villanova Wildcats share one maze in this Python game for CISC108. The coins stay put. The Wildcats patrol short stretches of corridor, so the challenge is timing a crossing or turning into a hallway before its guard comes back. Collecting the fifth coin wins the round. Touching a Wildcat ends it with the score earned so far.
 
 ![The game board with the Blue Hen in the lower-left corner, five coins in the maze, and Wildcats patrolling the corridors](docs/images/maze.png)
 
-*The opening board. The coins stay in the same places each game.*
+*The Hen starts in the lower-left corridor. The walls, coins and patrol routes occupy the same positions each round.*
 
-## Run the game
+## What happens on each frame
 
-This CISC108 course project uses the older Arcade sprite and drawing APIs. The following combination ran on Windows with Python 3.8.10. Use a desktop with a working OpenGL display.
+[project_starter.py](project_starter.py) holds the game world in a Python dictionary. It groups walls, enemies and coins into Arcade sprite lists. A key press gives the Hen a horizontal or vertical velocity. Releasing the key stops movement on that axis. Arcade's `PhysicsEngineSimple` moves the player against the walls, while the patrol code reverses each Wildcat at its route limits.
 
-From the repository root in PowerShell:
+After movement, the game checks the Hen against the enemy and coin lists. A coin collision removes the sprite and adds a point. The world state determines whether the next draw shows the maze, the win screen or the final score after a loss. The local PNGs supply the characters and tiles.
 
-```powershell
-py -3.8 -m venv .venv
-.\.venv\Scripts\python -m pip install arcade==2.3.15 pyglet==1.5.27 pytiled-parser==0.9.4a3 Pillow==9.5.0 cisc108==0.4
-.\.venv\Scripts\python project_starter.py
-```
+[cisc108_game.py](cisc108_game.py) connects these functions to an Arcade window and its draw, update and keyboard events. The [course tests](project_starter_tests.py) exercise state changes and controls separately from playing through a round.
 
-On macOS or Linux with Python 3.8 installed, create the environment with `python3.8 -m venv .venv` and use `.venv/bin/python` for the two remaining commands. Start from the repository root so the game can find its PNG sprites.
+## Playing locally
 
-## Play a round
-
-Use the **arrow keys** or **W, A, S, D** to move. Release a key to stop on that axis. The Hen starts in the lower-left corridor. Watch the Wildcat patrolling that row before following it to an opening in the wall.
-
-Touch a coin to remove it from the board and add one point. Collect all five for the “Congratulations” screen. Touch a Wildcat and “Game Over” shows your score. Close the window and run the same command to play again.
-
-## Explore the code
-
-[project_starter.py](project_starter.py) defines the maze, patrol bounds, keyboard controls, and collision rules. [cisc108_game.py](cisc108_game.py) connects those functions to Arcade's window and update loop. To run the course checks for win/loss state and key handling, use the same environment:
-
-```powershell
-.\.venv\Scripts\python project_starter_tests.py
-```
+Run `python project_starter.py` from the repository root and move with the arrow keys or WASD. The game was run on Windows with Python 3.8.10 and Arcade 2.3.15. The [desktop environment instructions](https://github.com/mikelit15/pythonArcadeIntro/blob/e4c059e44d5b0ccdd86d1cf03db404633c6cbd78/README.md#run-the-game) give the compatible dependency versions.
