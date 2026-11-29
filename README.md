@@ -16,6 +16,18 @@ The Wildcats patrol horizontally between fixed limits. One crosses much of the b
 
 Passing over a coin removes it from the board and adds one to the score. Going back through the same spot cannot earn it again. A collision with a Wildcat before reaching the final coin brings up **Game Over** with the score so far. Reaching five changes the display to the win screen. Launch a new session to start again from the opening positions.
 
+## Two endings from the same maze
+
+A coin disappears the moment the Hen touches it. There is no running score printed over the maze, so the spaces where coins used to be help you track progress. In a collision check using the published level, the first two pickups took the score from zero to two and removed those sprites. Moving the Hen into a Wildcat next ended the round with two. The text replaces the maze, so you can see your score but cannot inspect the route afterward.
+
+![Game Over screen with a score of two after a Wildcat collision](docs/images/loss.png)
+
+*Arcade rendered this screen after the test positioned the Hen on two coins and then on a Wildcat.*
+
+In a fresh world, touching all five coin sprites instead gives the other ending. After the fourth pickup the game still draws the maze. The fifth changes both the score and the result state, and the next draw displays **Congratulations**. The two captures used the actual collision and drawing functions, with positions supplied directly so the outcomes can be compared independently of keyboard timing. [Collision checks and result screens](project_starter.py)
+
+![Congratulations end screen showing a score of five](docs/images/win.png)
+
 ## What happens on each frame
 
 [project_starter.py](project_starter.py) holds the game world in a Python dictionary. It groups walls, enemies and coins into Arcade sprite lists. A key press gives the Hen a horizontal or vertical velocity. Releasing the key stops movement on that axis. Arcade's `PhysicsEngineSimple` moves the player against the walls, while the patrol code reverses each Wildcat at its route limits.
